@@ -3,31 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>
-      (function () {
-        try {
-          var raw = window.localStorage.getItem("urduTypingTutorial:settings");
-          var settings = raw ? JSON.parse(raw) : null;
-          var language = settings && (settings.language === "en" || settings.language === "ur" || settings.language === "roman") ? settings.language : "ur";
-          document.documentElement.lang = language === "ur" ? "ur" : "en";
-          document.documentElement.dir = language === "ur" ? "rtl" : "ltr";
-          // Apply the saved theme BEFORE first paint. Without this, the page
-          // always paints light first and only switches to dark once React
-          // has mounted and SettingsProvider has run - a visible flash on
-          // every load/refresh for anyone using dark mode.
-          if (settings && settings.darkTheme === true) {
-            document.documentElement.classList.add("dark");
-          }
-          if (settings && settings.largeInterface === true) {
-            document.documentElement.classList.add("settings-large-text");
-          }
-        } catch (_) {
-          document.documentElement.lang = "ur";
-          document.documentElement.dir = "rtl";
-        }
-      })();
-    </script>
+ <script>
+  (function () {
+    try {
+      var raw = window.localStorage.getItem("urduTypingTutorial:settings");
+      var settings = raw ? JSON.parse(raw) : null;
+      var language =
+        settings && (settings.language === "en" || settings.language === "ur" || settings.language === "roman")
+          ? settings.language
+          : "ur";
+      document.documentElement.lang = language === "ur" ? "ur" : "en";
+      document.documentElement.dir = language === "ur" ? "rtl" : "ltr";
 
+      // Apply saved theme and interface scale before first paint to prevent flash
+      if (settings && settings.darkTheme === true) {
+        document.documentElement.classList.add("dark");
+      }
+      if (settings && settings.largeInterface === true) {
+        document.documentElement.classList.add("settings-large-text");
+      }
+    } catch (_) {
+      document.documentElement.lang = "ur";
+      document.documentElement.dir = "rtl";
+    }
+  })();
+</script>
+
+<!-- Google Tag Manager -->
+<script>
+  (function (w, d, s, l, i) {
+    w[l] = w[l] || [];
+    w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    var f = d.getElementsByTagName(s)[0],
+      j = d.createElement(s),
+      dl = l != "dataLayer" ? "&l=" + l : "";
+    j.async = true;
+    j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+    f.parentNode.insertBefore(j, f);
+  })(window, document, "script", "dataLayer", "GTM-NN56XV9F");
+</script>
+<!-- End Google Tag Manager -->
     <!-- Primary SEO -->
     <title>PAKURDU — Urdu Typing Tutorial | Learn Urdu Typing Online Free</title>
     <meta
